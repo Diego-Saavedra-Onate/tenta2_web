@@ -289,7 +289,7 @@ async function borrarProducto() {
                         class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         <UCard v-for="prod in cat.producto" :key="prod.id"
                             class="border border-default bg-elevated rounded-xl shadow-xs flex flex-col justify-between overflow-hidden">
-                            <div v-if="prod.imagen" class="h-40 -mx-4 -mt-4 mb-4 overflow-hidden bg-accented/20">
+                            <div v-if="prod.imagen" class="h-40 mb-4 rounded-lg overflow-hidden bg-accented/20">
                                 <img :src="prod.imagen" :alt="prod.nombre" class="w-full h-full object-cover" />
                             </div>
 

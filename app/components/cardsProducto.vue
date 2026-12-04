@@ -36,7 +36,7 @@ function handleAgregar() {
     <UCard
         class="border border-default bg-elevated rounded-xl shadow-xs hover:shadow-md transition-shadow flex flex-col h-full overflow-hidden">
         <template #header>
-            <div class="h-44 -m-4 mb-0 bg-accented/30 relative overflow-hidden flex items-center justify-center">
+            <div class="h-44 rounded-lg bg-accented/30 relative overflow-hidden flex items-center justify-center">
                 <img v-if="producto.imagen" :src="producto.imagen" :alt="producto.nombre"
                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
