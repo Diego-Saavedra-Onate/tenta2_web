@@ -61,6 +61,7 @@ export default defineEventHandler(async (event) => {
     prisma.detallePedido.groupBy({
       by: ['producto_id'],
       where: {
+        producto_id: { gt: 0 },
         pedido: { estado: { not: 'RCH' } }
       },
       _sum: { cantidad: true },
@@ -71,7 +72,10 @@ export default defineEventHandler(async (event) => {
     })
   ])
 
-  const idsTop = topDetalles.map((t) => t.producto_id)
+  const idsTop = topDetalles
+    .map((t) => t.producto_id)
+    .filter((id): id is number => typeof id === 'number' && id > 0)
+
   const productosTopInfo = idsTop.length
     ? await prisma.productos.findMany({
         where: { id: { in: idsTop } },
@@ -81,12 +85,13 @@ export default defineEventHandler(async (event) => {
 
   const mapaTop = new Map(productosTopInfo.map((p) => [p.id, p]))
   const rankingProductos = topDetalles.map((item) => {
-    const prod = mapaTop.get(item.producto_id)
+    const prod = typeof item.producto_id === 'number' ? mapaTop.get(item.producto_id) : undefined
+    const cantidad = item._sum?.cantidad ?? 0
     return {
       producto_id: item.producto_id,
-      nombre: prod?.nombre || `Producto #${item.producto_id}`,
-      unidadesVendidas: item._sum.cantidad ?? 0,
-      ingresosEstimados: Number(prod?.precio ?? 0) * (item._sum.cantidad ?? 0)
+      nombre: prod?.nombre || (item.producto_id ? `Producto #${item.producto_id}` : 'Producto eliminado'),
+      unidadesVendidas: cantidad,
+      ingresosEstimados: Number(prod?.precio ?? 0) * cantidad
     }
   })
 

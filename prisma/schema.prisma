@@ -92,12 +92,12 @@ model Pedidos {
 model DetallePedido {
   id              Int       @id @default(autoincrement()) @db.MediumInt
   pedido_id       Int       @db.MediumInt
-  producto_id     Int       @db.SmallInt
+  producto_id     Int?       @db.SmallInt
   cantidad        Int       @db.UnsignedTinyInt
   precio_unitario Decimal   @db.Decimal(10, 0)
   personalizacion String?   @db.Text
   pedido          Pedidos   @relation(fields: [pedido_id], references: [id], onDelete: Cascade)
-  producto        Productos @relation(fields: [producto_id], references: [id])
+  producto        Productos? @relation(fields: [producto_id], references: [id])
 
   @@map("detalle_pedido")
 }

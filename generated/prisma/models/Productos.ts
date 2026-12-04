@@ -456,9 +456,9 @@ export type ProductosSumOrderByAggregateInput = {
   categoria_id?: Prisma.SortOrder
 }
 
-export type ProductosScalarRelationFilter = {
-  is?: Prisma.ProductosWhereInput
-  isNot?: Prisma.ProductosWhereInput
+export type ProductosNullableScalarRelationFilter = {
+  is?: Prisma.ProductosWhereInput | null
+  isNot?: Prisma.ProductosWhereInput | null
 }
 
 export type ProductosCreateNestedManyWithoutCategoriaInput = {
@@ -517,10 +517,12 @@ export type ProductosCreateNestedOneWithoutDetallesInput = {
   connect?: Prisma.ProductosWhereUniqueInput
 }
 
-export type ProductosUpdateOneRequiredWithoutDetallesNestedInput = {
+export type ProductosUpdateOneWithoutDetallesNestedInput = {
   create?: Prisma.XOR<Prisma.ProductosCreateWithoutDetallesInput, Prisma.ProductosUncheckedCreateWithoutDetallesInput>
   connectOrCreate?: Prisma.ProductosCreateOrConnectWithoutDetallesInput
   upsert?: Prisma.ProductosUpsertWithoutDetallesInput
+  disconnect?: Prisma.ProductosWhereInput | boolean
+  delete?: Prisma.ProductosWhereInput | boolean
   connect?: Prisma.ProductosWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductosUpdateToOneWithWhereWithoutDetallesInput, Prisma.ProductosUpdateWithoutDetallesInput>, Prisma.ProductosUncheckedUpdateWithoutDetallesInput>
 }

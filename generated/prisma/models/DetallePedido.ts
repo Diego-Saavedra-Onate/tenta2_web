@@ -204,7 +204,7 @@ export type DetallePedidoGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type DetallePedidoGroupByOutputType = {
   id: number
   pedido_id: number
-  producto_id: number
+  producto_id: number | null
   cantidad: number
   precio_unitario: runtime.Decimal
   personalizacion: string | null
@@ -236,18 +236,18 @@ export type DetallePedidoWhereInput = {
   NOT?: Prisma.DetallePedidoWhereInput | Prisma.DetallePedidoWhereInput[]
   id?: Prisma.IntFilter<"DetallePedido"> | number
   pedido_id?: Prisma.IntFilter<"DetallePedido"> | number
-  producto_id?: Prisma.IntFilter<"DetallePedido"> | number
+  producto_id?: Prisma.IntNullableFilter<"DetallePedido"> | number | null
   cantidad?: Prisma.IntFilter<"DetallePedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"DetallePedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.StringNullableFilter<"DetallePedido"> | string | null
   pedido?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.PedidosWhereInput>
-  producto?: Prisma.XOR<Prisma.ProductosScalarRelationFilter, Prisma.ProductosWhereInput>
+  producto?: Prisma.XOR<Prisma.ProductosNullableScalarRelationFilter, Prisma.ProductosWhereInput> | null
 }
 
 export type DetallePedidoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   pedido_id?: Prisma.SortOrder
-  producto_id?: Prisma.SortOrder
+  producto_id?: Prisma.SortOrderInput | Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
   personalizacion?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -262,18 +262,18 @@ export type DetallePedidoWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DetallePedidoWhereInput[]
   NOT?: Prisma.DetallePedidoWhereInput | Prisma.DetallePedidoWhereInput[]
   pedido_id?: Prisma.IntFilter<"DetallePedido"> | number
-  producto_id?: Prisma.IntFilter<"DetallePedido"> | number
+  producto_id?: Prisma.IntNullableFilter<"DetallePedido"> | number | null
   cantidad?: Prisma.IntFilter<"DetallePedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"DetallePedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.StringNullableFilter<"DetallePedido"> | string | null
   pedido?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.PedidosWhereInput>
-  producto?: Prisma.XOR<Prisma.ProductosScalarRelationFilter, Prisma.ProductosWhereInput>
+  producto?: Prisma.XOR<Prisma.ProductosNullableScalarRelationFilter, Prisma.ProductosWhereInput> | null
 }, "id">
 
 export type DetallePedidoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   pedido_id?: Prisma.SortOrder
-  producto_id?: Prisma.SortOrder
+  producto_id?: Prisma.SortOrderInput | Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
   personalizacion?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -290,7 +290,7 @@ export type DetallePedidoScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DetallePedidoScalarWhereWithAggregatesInput | Prisma.DetallePedidoScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"DetallePedido"> | number
   pedido_id?: Prisma.IntWithAggregatesFilter<"DetallePedido"> | number
-  producto_id?: Prisma.IntWithAggregatesFilter<"DetallePedido"> | number
+  producto_id?: Prisma.IntNullableWithAggregatesFilter<"DetallePedido"> | number | null
   cantidad?: Prisma.IntWithAggregatesFilter<"DetallePedido"> | number
   precio_unitario?: Prisma.DecimalWithAggregatesFilter<"DetallePedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.StringNullableWithAggregatesFilter<"DetallePedido"> | string | null
@@ -301,13 +301,13 @@ export type DetallePedidoCreateInput = {
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
   pedido: Prisma.PedidosCreateNestedOneWithoutDetallesInput
-  producto: Prisma.ProductosCreateNestedOneWithoutDetallesInput
+  producto?: Prisma.ProductosCreateNestedOneWithoutDetallesInput
 }
 
 export type DetallePedidoUncheckedCreateInput = {
   id?: number
   pedido_id: number
-  producto_id: number
+  producto_id?: number | null
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
@@ -318,13 +318,13 @@ export type DetallePedidoUpdateInput = {
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pedido?: Prisma.PedidosUpdateOneRequiredWithoutDetallesNestedInput
-  producto?: Prisma.ProductosUpdateOneRequiredWithoutDetallesNestedInput
+  producto?: Prisma.ProductosUpdateOneWithoutDetallesNestedInput
 }
 
 export type DetallePedidoUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pedido_id?: Prisma.IntFieldUpdateOperationsInput | number
-  producto_id?: Prisma.IntFieldUpdateOperationsInput | number
+  producto_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -333,7 +333,7 @@ export type DetallePedidoUncheckedUpdateInput = {
 export type DetallePedidoCreateManyInput = {
   id?: number
   pedido_id: number
-  producto_id: number
+  producto_id?: number | null
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
@@ -348,7 +348,7 @@ export type DetallePedidoUpdateManyMutationInput = {
 export type DetallePedidoUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   pedido_id?: Prisma.IntFieldUpdateOperationsInput | number
-  producto_id?: Prisma.IntFieldUpdateOperationsInput | number
+  producto_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -501,6 +501,14 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type DetallePedidoCreateWithoutProductoInput = {
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -548,7 +556,7 @@ export type DetallePedidoScalarWhereInput = {
   NOT?: Prisma.DetallePedidoScalarWhereInput | Prisma.DetallePedidoScalarWhereInput[]
   id?: Prisma.IntFilter<"DetallePedido"> | number
   pedido_id?: Prisma.IntFilter<"DetallePedido"> | number
-  producto_id?: Prisma.IntFilter<"DetallePedido"> | number
+  producto_id?: Prisma.IntNullableFilter<"DetallePedido"> | number | null
   cantidad?: Prisma.IntFilter<"DetallePedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"DetallePedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.StringNullableFilter<"DetallePedido"> | string | null
@@ -558,12 +566,12 @@ export type DetallePedidoCreateWithoutPedidoInput = {
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
-  producto: Prisma.ProductosCreateNestedOneWithoutDetallesInput
+  producto?: Prisma.ProductosCreateNestedOneWithoutDetallesInput
 }
 
 export type DetallePedidoUncheckedCreateWithoutPedidoInput = {
   id?: number
-  producto_id: number
+  producto_id?: number | null
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
@@ -628,7 +636,7 @@ export type DetallePedidoUncheckedUpdateManyWithoutProductoInput = {
 
 export type DetallePedidoCreateManyPedidoInput = {
   id?: number
-  producto_id: number
+  producto_id?: number | null
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: string | null
@@ -638,12 +646,12 @@ export type DetallePedidoUpdateWithoutPedidoInput = {
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  producto?: Prisma.ProductosUpdateOneRequiredWithoutDetallesNestedInput
+  producto?: Prisma.ProductosUpdateOneWithoutDetallesNestedInput
 }
 
 export type DetallePedidoUncheckedUpdateWithoutPedidoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  producto_id?: Prisma.IntFieldUpdateOperationsInput | number
+  producto_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -651,7 +659,7 @@ export type DetallePedidoUncheckedUpdateWithoutPedidoInput = {
 
 export type DetallePedidoUncheckedUpdateManyWithoutPedidoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  producto_id?: Prisma.IntFieldUpdateOperationsInput | number
+  producto_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   personalizacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -667,7 +675,7 @@ export type DetallePedidoSelect<ExtArgs extends runtime.Types.Extensions.Interna
   precio_unitario?: boolean
   personalizacion?: boolean
   pedido?: boolean | Prisma.PedidosDefaultArgs<ExtArgs>
-  producto?: boolean | Prisma.ProductosDefaultArgs<ExtArgs>
+  producto?: boolean | Prisma.DetallePedido$productoArgs<ExtArgs>
 }, ExtArgs["result"]["detallePedido"]>
 
 
@@ -684,19 +692,19 @@ export type DetallePedidoSelectScalar = {
 export type DetallePedidoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pedido_id" | "producto_id" | "cantidad" | "precio_unitario" | "personalizacion", ExtArgs["result"]["detallePedido"]>
 export type DetallePedidoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedido?: boolean | Prisma.PedidosDefaultArgs<ExtArgs>
-  producto?: boolean | Prisma.ProductosDefaultArgs<ExtArgs>
+  producto?: boolean | Prisma.DetallePedido$productoArgs<ExtArgs>
 }
 
 export type $DetallePedidoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DetallePedido"
   objects: {
     pedido: Prisma.$PedidosPayload<ExtArgs>
-    producto: Prisma.$ProductosPayload<ExtArgs>
+    producto: Prisma.$ProductosPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     pedido_id: number
-    producto_id: number
+    producto_id: number | null
     cantidad: number
     precio_unitario: runtime.Decimal
     personalizacion: string | null
@@ -1041,7 +1049,7 @@ readonly fields: DetallePedidoFieldRefs;
 export interface Prisma__DetallePedidoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pedido<T extends Prisma.PedidosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PedidosDefaultArgs<ExtArgs>>): Prisma.Prisma__PedidosClient<runtime.Types.Result.GetResult<Prisma.$PedidosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  producto<T extends Prisma.ProductosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductosDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductosClient<runtime.Types.Result.GetResult<Prisma.$ProductosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  producto<T extends Prisma.DetallePedido$productoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DetallePedido$productoArgs<ExtArgs>>): Prisma.Prisma__ProductosClient<runtime.Types.Result.GetResult<Prisma.$ProductosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1422,6 +1430,25 @@ export type DetallePedidoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many DetallePedidos to delete.
    */
   limit?: number
+}
+
+/**
+ * DetallePedido.producto
+ */
+export type DetallePedido$productoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Productos
+   */
+  select?: Prisma.ProductosSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Productos
+   */
+  omit?: Prisma.ProductosOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductosInclude<ExtArgs> | null
+  where?: Prisma.ProductosWhereInput
 }
 
 /**

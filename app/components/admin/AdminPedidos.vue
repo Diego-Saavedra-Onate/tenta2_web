@@ -6,6 +6,8 @@ const toast = useToast()
 const estadoFiltro = ref<string>('TODOS')
 const actualizandoId = ref<number | null>(null)
 const validandoPagoId = ref<number | null>(null)
+const eliminandoId = ref<number | null>(null)
+const pedidoAEliminar = ref<any | null>(null)
 const fechasEditadas = reactive<Record<number, string>>({})
 
 const fechaHoyISO = computed(() => {
@@ -130,6 +132,38 @@ async function validarPago(pagoId: number, nuevoEstado: 'CON' | 'RCH') {
     }
 }
 
+function solicitarEliminarPedido(pedido: any) {
+    pedidoAEliminar.value = pedido
+}
+
+async function confirmarEliminarPedido() {
+    if (!pedidoAEliminar.value) return
+    const pedidoId = pedidoAEliminar.value.id
+
+    eliminandoId.value = pedidoId
+    try {
+        await $fetch(`/api/pedidos/${pedidoId}`, {
+            method: 'DELETE'
+        })
+        delete fechasEditadas[pedidoId]
+        pedidoAEliminar.value = null
+        toast.add({
+            title: `Pedido #${pedidoId} eliminado`,
+            description: 'El registro del pedido fue eliminado del historial.',
+            color: 'primary'
+        })
+        await refresh()
+    } catch (err: any) {
+        toast.add({
+            title: 'Error al eliminar pedido',
+            description: getApiErrorMessage(err, 'No se pudo eliminar el pedido.'),
+            color: 'error'
+        })
+    } finally {
+        eliminandoId.value = null
+    }
+}
+
 const { descargandoPdfId, descargarComprobantePorPedido } = useComprobantePdf()
 
 async function handleDescargarComprobante(pedidoId: number) {
@@ -230,8 +264,12 @@ async function handleDescargarComprobante(pedidoId: number) {
                                 </span>
 
                                 <div class="space-y-1">
-                                    <p class="font-bold text-highlighted text-sm leading-snug">
-                                        {{ det.producto?.nombre }}
+                                    <p v-if="det.producto?.nombre"
+                                        class="font-bold text-highlighted text-sm leading-snug">
+                                        {{ det.producto.nombre }}
+                                    </p>
+                                    <p v-else class="font-semibold italic text-muted text-sm leading-snug">
+                                        Producto eliminado del catálogo
                                     </p>
 
                                     <p class="text-xs text-muted">
@@ -312,7 +350,7 @@ async function handleDescargarComprobante(pedidoId: number) {
                     </div>
                 </div>
 
-                <!-- Controles de Fecha y Estado -->
+                <!-- Controles de Fecha, Estado y Eliminación -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-default">
                     <div class="flex flex-wrap items-end gap-3">
                         <div class="w-64">
@@ -330,7 +368,7 @@ async function handleDescargarComprobante(pedidoId: number) {
                         </UButton>
                     </div>
 
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <template v-if="ped.estado === 'PEN'">
                             <UButton size="sm" color="primary" icon="i-heroicons-check"
                                 :loading="actualizandoId === ped.id" @click="cambiarEstado(ped.id, 'ACE')">
@@ -357,9 +395,54 @@ async function handleDescargarComprobante(pedidoId: number) {
                             @click="cambiarEstado(ped.id, 'ENT')">
                             Confirmar Entrega (ENT)
                         </UButton>
+
+                        <UButton size="sm" color="error" variant="ghost" icon="i-heroicons-trash" class="cursor-pointer"
+                            :loading="eliminandoId === ped.id" @click="solicitarEliminarPedido(ped)">
+                            Eliminar
+                        </UButton>
                     </div>
                 </div>
             </UCard>
         </div>
+
+        <!-- Modal de Confirmación de Eliminación -->
+        <UModal :open="Boolean(pedidoAEliminar)" title="Eliminar pedido"
+            :description="`¿Estás seguro de eliminar permanentemente el Pedido #${pedidoAEliminar?.id ?? ''}?`"
+            @update:open="(abierto) => { if (!abierto && eliminandoId === null) pedidoAEliminar = null }">
+            <template #body>
+                <div class="space-y-3 text-sm">
+                    <div
+                        class="flex items-start gap-3 p-3.5 rounded-xl bg-error/10 border border-error/25 text-highlighted">
+                        <UIcon name="i-heroicons-exclamation-triangle" class="w-5 h-5 text-error shrink-0 mt-0.5" />
+                        <div class="space-y-1">
+                            <p class="font-semibold">
+                                Esta acción no se puede deshacer
+                            </p>
+                            <p class="text-xs text-muted">
+                                Se eliminará el <strong class="text-highlighted">Pedido #{{ pedidoAEliminar?.id
+                                }}</strong>
+                                de <strong class="text-highlighted">{{ pedidoAEliminar?.nombre_cliente }}</strong>
+                                por un total de <strong class="text-highlighted">{{
+                                    formatPrecio(pedidoAEliminar?.monto_total ?? 0) }}</strong>,
+                                junto con su detalle y comprobantes asociados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template #footer>
+                <div class="flex justify-end gap-2.5 w-full">
+                    <UButton color="neutral" variant="outline" class="cursor-pointer" :disabled="eliminandoId !== null"
+                        @click="pedidoAEliminar = null">
+                        Cancelar
+                    </UButton>
+                    <UButton color="error" icon="i-heroicons-trash" class="cursor-pointer"
+                        :loading="eliminandoId !== null" @click="confirmarEliminarPedido">
+                        Sí, eliminar pedido
+                    </UButton>
+                </div>
+            </template>
+        </UModal>
     </div>
 </template>
